@@ -1,27 +1,19 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Vsix xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Version="1.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2010">
-  <Identifier Id="RiskClassifier..e44e3e0c-91d0-406e-9716-8bd4f842c96f">
-    <Name>Mighty Moose</Name>
-    <Author>Continuous Tests</Author>
-    <Version>1.0</Version>
-    <Description xml:space="preserve">This extension adds # of tests and a risk metric to the editor</Description>
-    <Locale>1033</Locale>
-    <SupportedProducts>
-      <VisualStudio Version="10.0">
-        <Edition>Ultimate</Edition>
-        <Edition>Premium</Edition>
-        <Edition>Pro</Edition>
-      </VisualStudio>
-	  <VisualStudio Version="11.0">
-        <Edition>Ultimate</Edition>
-        <Edition>Premium</Edition>
-        <Edition>Pro</Edition>
-      </VisualStudio>
-    </SupportedProducts>
-    <SupportedFrameworkRuntimeEdition MinVersion="4.0" MaxVersion="4.5" />
-  </Identifier>
-  <References />
-  <Content>
-    <MefComponent>|%CurrentProject%|</MefComponent>
-  </Content>
-</Vsix>
+<PackageManifest xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" Version="3.0.0">
+  <Metadata>
+    <Identity Id="RiskClassifier..e44e3e0c-91d0-406e-9716-8bd4f842c96f" Version="1.0.0" Language="en-US" Publisher="Continuous Tests" />
+    <DisplayName>Mighty Moose</DisplayName>
+    <Description>This extension adds # of tests and a risk metric to the editor</Description>
+  </Metadata>
+  <Installation>
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[17.0,18.0)" />
+    <InstallationTarget Id="Microsoft.VisualStudio.Professional" Version="[17.0,18.0)" />
+    <InstallationTarget Id="Microsoft.VisualStudio.Enterprise" Version="[17.0,18.0)" />
+  </Installation>
+  <Dependencies>
+    <Dependency Id="Microsoft.Framework.NDP" DisplayName=".NET Framework" Version="[4.8,4.8]" />
+  </Dependencies>
+  <Assets>
+    <Asset Type="Microsoft.VisualStudio.MefComponent" d:Source="Project" d:ProjectName="AutoTest.VS.RiskClassifier" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011" />
+  </Assets>
+</PackageManifest>

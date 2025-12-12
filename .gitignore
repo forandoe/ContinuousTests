@@ -25,6 +25,7 @@ openlocal.bat
 ~$*
 Debug/
 Release/
+.vs/
 AutoTest.VS.xml
 ldeploy.bat
 *_mm_cache.bin

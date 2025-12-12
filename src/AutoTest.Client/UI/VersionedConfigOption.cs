@@ -94,12 +94,14 @@ namespace AutoTest.Client.UI
             return LocalConfigOption.IsNotLocal;
         }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string Description
         {
             get { return _description; }
             set { _description = value; updateLabel(); }
         }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string AdditionalDescription
         {
             get { return _additionalDescription; }
@@ -112,6 +114,7 @@ namespace AutoTest.Client.UI
             labelDescription.Text = _description + additional;
         }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string[] Versions
         {
             get

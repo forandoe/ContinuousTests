@@ -1,6 +1,8 @@
 ﻿using System;
 using AutoTest.Minimizer.TestIdentifiers;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using NUnit.Framework;
+using Assert = Microsoft.VisualStudio.TestTools.UnitTesting.Assert;
 
 namespace AutoTest.Minimizer.Tests.TestIdentifiers
 {

@@ -104,7 +104,6 @@ namespace AutoTest.Minimizer
             }
 
             toDispose.ForEach(x => x.Dispose());
-            ModuleDefinition.KillAllReadModules();
             var strategy = new GraphBuilder(_cache, _testStrategies, new IfInTestAssemblyContinueInterfaceFollowingStrategy(_cache), _debug, _numThreads);
             strategy.DebugMessage += (x,y) => InvokeMinimizerMessage(y.MessageType, y.Message);
             _lastAffectedGraph = strategy.GetAffectedGraphForChangeSet(changes);
@@ -204,6 +203,7 @@ namespace AutoTest.Minimizer
         {
             var detector = new ChangeDetector();
             var assmName = Path.GetFileNameWithoutExtension(filename);
+            var assmNameRef = new Mono.Cecil.AssemblyNameReference(assmName, new Version(0, 0, 0, 0));
             var path = Path.GetDirectoryName(filename);
             resolver.SetNewSearchDirectoryTo(path);
             //foreach (var module in newAssembly.Modules)
@@ -217,10 +217,11 @@ namespace AutoTest.Minimizer
                                         " appear to be the same. skipping.");
                 return changes;
             }
-            var newAssembly = resolver.Resolve(assmName);
+            var newAssembly = resolver.Resolve(assmNameRef);
             if (File.Exists(historyFilename))
             {
-                var oldAssembly = resolver.Resolve(assmName + ".mm");
+                var oldAssmNameRef = new Mono.Cecil.AssemblyNameReference(assmName + ".mm", new Version(0, 0, 0, 0));
+                var oldAssembly = resolver.Resolve(oldAssmNameRef);
                 InvokeMinimizerMessage(MessageType.Info,
                                         "between " + oldAssembly.FullName + " and " + newAssembly.FullName);
                 InvokeMinimizerMessage(MessageType.Info,
@@ -292,12 +293,13 @@ namespace AutoTest.Minimizer
                             continue;
                         }
                         var assmName = Path.GetFileNameWithoutExtension(param.Filename);
+                        var assmNameRef = new Mono.Cecil.AssemblyNameReference(assmName, new Version(0, 0, 0, 0));
                         var path = Path.GetDirectoryName(param.Filename);
                         mdr.SetNewSearchDirectoryTo(path);
                         InvokeMinimizerMessage(MessageType.Debug,
                                                "doing full afferent/efferent coupling map: " + param.Filename);
 
-                        var assemblyObj = mdr.Resolve(assmName);
+                        var assemblyObj = mdr.Resolve(assmNameRef);
 
                         //foreach(var module in assemblyObj.Modules)
                         //    module.ReadSymbols();
@@ -320,7 +322,7 @@ namespace AutoTest.Minimizer
             }
             finally
             {
-                ModuleDefinition.KillAllReadModules();
+                // ModuleDefinition.KillAllReadModules();
             }
         }
 

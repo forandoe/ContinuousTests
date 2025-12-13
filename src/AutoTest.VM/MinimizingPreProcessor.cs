@@ -585,7 +585,12 @@ namespace AutoTest.VM
             if (_configuration.AllSettings("mm-ProfilerSetup") == "DONTRUN")
             {
                 ret.NumberOfTests = graph.AllNodes().Count(x => x.IsTest);
-                graph.AllNodes().Where(x => x.IsTest).ForEach(x => x.MarkAsProfiled());
+                
+                foreach (var node in graph.AllNodes().Where(x => x.IsTest))
+                {
+                    node.MarkAsProfiled();
+                }
+                
             }
             else
             {
@@ -888,7 +893,7 @@ namespace AutoTest.VM
         public RunInfo[] PreProcess(RunInfo[] details)
         {
             Logger.WriteDebug("Collection loose ends to prevent locked files before build runs.");
-            ModuleDefinition.KillAllReadModules();
+            // ModuleDefinition.KillAllReadModules();
             GC.Collect(2);
             GC.WaitForPendingFinalizers();
             return details;

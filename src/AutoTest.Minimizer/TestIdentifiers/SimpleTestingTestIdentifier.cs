@@ -33,7 +33,7 @@ namespace AutoTest.Minimizer.TestIdentifiers
                 {
                     foreach (var inter in res.Interfaces)
                     {
-                        if (inter.FullName == "Simple.Testing.ClientFramework.Specification") return true;
+                        if (inter.InterfaceType.FullName == "Simple.Testing.ClientFramework.Specification") return true;
                     }
                 }
                 if (t.FullName == "Simple.Testing.ClientFramework.Specification") return true;

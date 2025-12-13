@@ -11,25 +11,6 @@
     <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="AutoTest.UI">
-      <HintPath>..\..\lib\AutoTest.Net\AutoTest.UI.dll</HintPath>
-    </Reference>
-    <Reference Include="System" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="Microsoft.CSharp" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Deployment" />
-    <Reference Include="System.Drawing" />
-    <Reference Include="System.Windows.Forms" />
-    <Reference Include="System.Xml" />
-    <Reference Include="AutoTest.Messages">
-      <HintPath>..\..\lib\AutoTest.Net\AutoTest.Messages.dll</HintPath>
-    </Reference>
-    <Reference Include="AutoTest.Core">
-      <HintPath>..\..\lib\AutoTest.Net\AutoTest.Core.dll</HintPath>
-    </Reference>
     <Reference Include="BellyRub">
       <HintPath>..\..\lib\BellyRub\BellyRub.dll</HintPath>
     </Reference>
@@ -110,6 +91,9 @@
       <Project>{CFB2A643-AE2E-4B58-8C35-8763FFAA94D6}</Project>
       <Name>AutoTest.Client</Name>
     </ProjectReference>
+    <ProjectReference Include="..\AutoTest.Core\AutoTest.Core.csproj" />
+    <ProjectReference Include="..\AutoTest.Messages\AutoTest.Messages.csproj" />
+    <ProjectReference Include="..\AutoTest.UI\AutoTest.UI.csproj" />
     <ProjectReference Include="..\AutoTest.VM.Messages\AutoTest.VM.Messages.csproj">
       <Project>{052F78A0-E25A-4C48-8409-CA4DE76958E6}</Project>
       <Name>AutoTest.VM.Messages</Name>

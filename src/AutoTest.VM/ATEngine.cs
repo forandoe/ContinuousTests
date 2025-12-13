@@ -592,7 +592,7 @@ namespace AutoTest.VM
             if (licenseIsInvalid())
                 return;
 
-            BootStrapper.Services.Locate<IApplicatonLauncher>().FocusEditor();
+            // BootStrapper.Services.Locate<IApplicatonLauncher>().FocusEditor();
         }
 
         public void QueueRealtimeRun(RealtimeChangeList msg)

@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="envdte" Version="17.14.40260" />
+    <PackageReference Include="envdte80" Version="17.14.40260" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AutoTest.Client\AutoTest.Client.csproj" />
+    <ProjectReference Include="..\AutoTest.Core\AutoTest.Core.csproj" />
+    <ProjectReference Include="..\AutoTest.Messages\AutoTest.Messages.csproj" />
+    <ProjectReference Include="..\AutoTest.TestRunners.Shared\AutoTest.TestRunners.Shared.csproj" />
+    <ProjectReference Include="..\AutoTest.UI\AutoTest.UI.csproj" />
+  </ItemGroup>
+</Project>

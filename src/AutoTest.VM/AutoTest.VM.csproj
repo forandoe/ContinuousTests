@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <OutputType>Exe</OutputType>
     <RootNamespace>AutoTest.VM</RootNamespace>
     <AssemblyName>AutoTest.VM</AssemblyName>
@@ -26,44 +26,6 @@
     <WarningLevel>4</WarningLevel>
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
-  <ItemGroup>
-    <Reference Include="Mono.Cecil.Rocks">
-      <HintPath>..\..\lib\cecil deploy\Mono.Cecil.Rocks.dll</HintPath>
-    </Reference>
-    <Reference Include="System" />
-    <Reference Include="System.Core">
-      <RequiredTargetFramework>3.5</RequiredTargetFramework>
-    </Reference>
-    <Reference Include="System.Xml.Linq">
-      <RequiredTargetFramework>3.5</RequiredTargetFramework>
-    </Reference>
-    <Reference Include="System.Data.DataSetExtensions">
-      <RequiredTargetFramework>3.5</RequiredTargetFramework>
-    </Reference>
-    <Reference Include="System.Data" />
-    <Reference Include="System.Xml" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="Mono.Cecil">
-      <HintPath>..\..\lib\cecil deploy\Mono.Cecil.dll</HintPath>
-    </Reference>
-    <Reference Include="AutoTest.Core">
-      <HintPath>..\..\lib\AutoTest.Net\AutoTest.Core.dll</HintPath>
-    </Reference>
-    <Reference Include="AutoTest.TestRunners.Shared">
-      <HintPath>..\..\lib\AutoTest.Net\AutoTest.TestRunners.Shared.dll</HintPath>
-    </Reference>
-    <Reference Include="AutoTest.Messages">
-      <HintPath>..\..\lib\AutoTest.Net\AutoTest.Messages.dll</HintPath>
-    </Reference>
-    <Reference Include="Castle.Core">
-      <HintPath>..\..\lib\AutoTest.Net\Castle.Core.dll</HintPath>
-    </Reference>
-    <Reference Include="Castle.Windsor">
-      <HintPath>..\..\lib\AutoTest.Net\Castle.Windsor.dll</HintPath>
-    </Reference>
-  </ItemGroup>
   <ItemGroup>
     <Compile Include="ATEngine.cs" />
     <Compile Include="AutoTestMessageProxy.cs" />
@@ -90,14 +52,17 @@
     <Compile Include="TestFailure.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\AutoTest.Core\AutoTest.Core.csproj" />
     <ProjectReference Include="..\AutoTest.Graphs\AutoTest.Graphs.csproj">
       <Project>{F59ADD6E-822A-4F5F-92CC-896F4669C740}</Project>
       <Name>AutoTest.Graphs</Name>
     </ProjectReference>
+    <ProjectReference Include="..\AutoTest.Messages\AutoTest.Messages.csproj" />
     <ProjectReference Include="..\AutoTest.Profiler\AutoTest.Profiler.csproj">
       <Project>{A59EC146-66F9-45A4-95E6-18242714B581}</Project>
       <Name>AutoTest.Profiler</Name>
     </ProjectReference>
+    <ProjectReference Include="..\AutoTest.TestRunners.Shared\AutoTest.TestRunners.Shared.csproj" />
     <ProjectReference Include="..\AutoTest.VM.Messages\AutoTest.VM.Messages.csproj">
       <Project>{052F78A0-E25A-4C48-8409-CA4DE76958E6}</Project>
       <Name>AutoTest.VM.Messages</Name>
@@ -112,6 +77,11 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Castle.Core" Version="5.2.1" />
+    <PackageReference Include="Castle.Windsor" Version="6.0.0" />
+    <PackageReference Include="Mono.Cecil" Version="0.11.6" />
   </ItemGroup>
   
 </Project>

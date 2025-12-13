@@ -111,7 +111,7 @@ namespace AutoTest.Minimizer.Tests.TestIdentifiers
             
         }
 
-        [Xunit.Extensions.Theory, InlineData(5)]
+        [NUnit.Framework.Theory, InlineData(5)]
         public void data_driven_test(int x)
         {
 

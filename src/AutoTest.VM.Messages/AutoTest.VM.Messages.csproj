@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <OutputType>Library</OutputType>
     <RootNamespace>AutoTest.VM.Messages</RootNamespace>
     <AssemblyName>AutoTest.VM.Messages</AssemblyName>
@@ -10,15 +10,6 @@
   <ItemGroup>
     <Reference Include="Rhino.Licensing">
       <HintPath>..\..\lib\Rhino.Licensing\Rhino.Licensing.dll</HintPath>
-    </Reference>
-    <Reference Include="System" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Xml" />
-    <Reference Include="AutoTest.Messages">
-      <HintPath>..\..\lib\AutoTest.Net\AutoTest.Messages.dll</HintPath>
     </Reference>
   </ItemGroup>
   <ItemGroup>
@@ -91,6 +82,9 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AutoTest.Messages\AutoTest.Messages.csproj" />
   </ItemGroup>
   
 </Project>

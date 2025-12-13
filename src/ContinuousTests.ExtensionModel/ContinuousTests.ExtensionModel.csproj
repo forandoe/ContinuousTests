@@ -8,21 +8,6 @@
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="System" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="Microsoft.CSharp" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Xml" />
-    <Reference Include="AutoTest.Messages">
-      <HintPath>..\..\lib\AutoTest.Net\AutoTest.Messages.dll</HintPath>
-    </Reference>
-    <Reference Include="AutoTest.UI">
-      <HintPath>..\..\lib\AutoTest.Net\AutoTest.UI.dll</HintPath>
-    </Reference>
-  </ItemGroup>
-  <ItemGroup>
     <Compile Include="Arguments\BuildFinishedArgs.cs" />
     <Compile Include="Arguments\ImmediateTestFeedbackArgs.cs" />
     <Compile Include="Arguments\SessionFinishedArgs.cs" />
@@ -38,6 +23,8 @@
       <Project>{CFB2A643-AE2E-4B58-8C35-8763FFAA94D6}</Project>
       <Name>AutoTest.Client</Name>
     </ProjectReference>
+    <ProjectReference Include="..\AutoTest.Messages\AutoTest.Messages.csproj" />
+    <ProjectReference Include="..\AutoTest.UI\AutoTest.UI.csproj" />
     <ProjectReference Include="..\AutoTest.VM.Messages\AutoTest.VM.Messages.csproj">
       <Project>{052F78A0-E25A-4C48-8409-CA4DE76958E6}</Project>
       <Name>AutoTest.VM.Messages</Name>

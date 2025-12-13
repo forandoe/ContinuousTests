@@ -9,33 +9,6 @@
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Machine.Specifications">
-      <HintPath>..\..\lib\Machine.Specifications-net-3.5-Release\Machine.Specifications.dll</HintPath>
-    </Reference>
-    <Reference Include="Microsoft.VisualStudio.QualityTools.UnitTestFramework">
-      <HintPath>..\..\lib\mstest\Microsoft.VisualStudio.QualityTools.UnitTestFramework.dll</HintPath>
-    </Reference>
-    <Reference Include="Mono.Cecil">
-      <HintPath>..\..\lib\cecil deploy\Mono.Cecil.dll</HintPath>
-    </Reference>
-    <Reference Include="nunit.framework">
-      <HintPath>..\..\lib\NUnit\nunit.framework.dll</HintPath>
-    </Reference>
-    <Reference Include="Simple.Testing.ClientFramework">
-      <HintPath>..\..\lib\Simple.Testing\output\Simple.Testing.ClientFramework.dll</HintPath>
-    </Reference>
-    <Reference Include="Simple.Testing.Framework">
-      <HintPath>..\..\lib\Simple.Testing\output\Simple.Testing.Framework.dll</HintPath>
-    </Reference>
-    <Reference Include="System" />
-    <Reference Include="xunit">
-      <HintPath>..\..\lib\xunit-1.6.1\xunit.dll</HintPath>
-    </Reference>
-    <Reference Include="xunit.extensions">
-      <HintPath>..\..\lib\xunit-1.6.1\xunit.extensions.dll</HintPath>
-    </Reference>
-  </ItemGroup>
-  <ItemGroup>
     <Compile Include="CacheNameTests.cs" />
     <Compile Include="Classifiers\CoverageDistanceAndCoverageGraphRiskClassifierTests.cs" />
     <Compile Include="Classifiers\PathGraphClassifierTests.cs" />
@@ -77,6 +50,11 @@
     </BootstrapperPackage>
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="Mono.Cecil" Version="0.11.6" />
+    <PackageReference Include="MSTest.TestAdapter" Version="4.0.2" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\AutoTest.Graphs\AutoTest.Graphs.csproj">
       <Project>{F59ADD6E-822A-4F5F-92CC-896F4669C740}</Project>
       <Name>AutoTest.Graphs</Name>
@@ -85,6 +63,15 @@
       <Project>{56533C4F-DA7B-4DB3-8A08-37E9A901D15F}</Project>
       <Name>AutoTest.Minimizer</Name>
     </ProjectReference>
+    <ProjectReference Include="..\SimpleTestingFramework\Simple.Testing.ClientFramework.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Machine.Specifications">
+      <HintPath>..\..\lib\Machine.Specifications-net-3.5-Release\Machine.Specifications.dll</HintPath>
+    </Reference>
+    <Reference Include="nunit.framework">
+      <HintPath>..\..\lib\NUnit\nunit.framework.dll</HintPath>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
     <Service Include="{82A7F48D-3B50-4B1E-B82E-3ADA8210C358}" />

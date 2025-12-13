@@ -44,7 +44,8 @@ namespace AutoTest.Minimizer
 
             foreach (var interfaceRef in type.Interfaces)
             {
-                var @interface = interfaceRef.ThreadSafeResolve();
+                var interfaceTypeRef = interfaceRef.InterfaceType;
+                var @interface = interfaceTypeRef.ThreadSafeResolve();
                 if (@interface == null)
                     continue;
 

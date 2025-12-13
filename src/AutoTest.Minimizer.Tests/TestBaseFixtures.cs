@@ -23,7 +23,8 @@ namespace AutoTest.Minimizer.Tests
 		public virtual void SetUp()
 		{
             var mdr = new DefaultAssemblyResolver();
-		    assembly = mdr.Resolve("AutoTest.Minimizer.Tests");
+		    var nameRef = AssemblyNameReference.Parse("AutoTest.Minimizer.Tests");
+		    assembly = mdr.Resolve(nameRef);
 			Assert.IsNotNull(assembly, "assembly was null");
 		}
 	}

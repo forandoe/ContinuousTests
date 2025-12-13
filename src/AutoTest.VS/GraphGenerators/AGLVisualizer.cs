@@ -9,6 +9,7 @@ using Microsoft.Msagl.Drawing;
 using Microsoft.Msagl.GraphViewerGdi;
 using Color = Microsoft.Msagl.Drawing.Color;
 using Timer = System.Windows.Forms.Timer;
+using Point = Microsoft.Msagl.Core.Geometry.Point;
 using AutoTest.VS.Resources;
 
 namespace AutoTest.VS.GraphGenerators
@@ -115,8 +116,8 @@ namespace AutoTest.VS.GraphGenerators
         {
             if (this._selectedNode != null)
             {
-                Microsoft.Msagl.Point selectedNodePosition = default(Microsoft.Msagl.Point);
-                selectedNodePosition = _selectedNode.Attr.Pos;
+                Point selectedNodePosition = default(Point);
+                selectedNodePosition = _selectedNode.Pos;
 
                 Node nearestNode = null;
                 double nearestRange = 0;
@@ -135,18 +136,18 @@ namespace AutoTest.VS.GraphGenerators
                                 //check for Y-axis
                                 //check if the direction is up and the node which should be checked is upper
                                 //or the direction is down and the node is lower
-                                if ((direction == direction.up && checkingNode.Attr.Pos.Y > selectedNodePosition.Y) || (direction == direction.down && checkingNode.Attr.Pos.Y < selectedNodePosition.Y))
+                                if ((direction == direction.up && checkingNode.Pos.Y > selectedNodePosition.Y) || (direction == direction.down && checkingNode.Pos.Y < selectedNodePosition.Y))
                                 {
                                     //if the node is valid check fi there is allready a "nearest node"
                                     if (nearestNode == null)
                                     {
                                         //if not save the node and the range between the selected node and the checked node
                                         nearestNode = checkingNode;
-                                        nearestRange = getRange(checkingNode.Attr.Pos, selectedNodePosition);
+                                        nearestRange = getRange(checkingNode.Pos, selectedNodePosition);
                                     }
                                     else
                                     {
-                                        checkingRange = getRange(checkingNode.Attr.Pos, selectedNodePosition);
+                                        checkingRange = getRange(checkingNode.Pos, selectedNodePosition);
                                         //check if the selected node is nearer then the nearest node
                                         if (checkingRange < nearestRange)
                                         {
@@ -159,16 +160,16 @@ namespace AutoTest.VS.GraphGenerators
                             case direction.right:
                             case direction.left:
                                 //check X-axis same way
-                                if ((direction == direction.right && checkingNode.Attr.Pos.X > selectedNodePosition.X) || (direction == direction.left && checkingNode.Attr.Pos.X < selectedNodePosition.X))
+                                if ((direction == direction.right && checkingNode.Pos.X > selectedNodePosition.X) || (direction == direction.left && checkingNode.Pos.X < selectedNodePosition.X))
                                 {
                                     if (nearestNode == null)
                                     {
                                         nearestNode = checkingNode;
-                                        nearestRange = getRange(checkingNode.Attr.Pos, selectedNodePosition);
+                                        nearestRange = getRange(checkingNode.Pos, selectedNodePosition);
                                     }
                                     else
                                     {
-                                        checkingRange = getRange(checkingNode.Attr.Pos, selectedNodePosition);
+                                        checkingRange = getRange(checkingNode.Pos, selectedNodePosition);
                                         if (checkingRange < nearestRange)
                                         {
                                             nearestNode = checkingNode;
@@ -190,7 +191,7 @@ namespace AutoTest.VS.GraphGenerators
             }
         }
 
-        private double getRange(Microsoft.Msagl.Point position1, Microsoft.Msagl.Point position2)
+        private double getRange(Point position1, Point position2)
         {
             return Math.Max(position1.X, position2.X) - Math.Min(position1.X, position2.X) + Math.Max(position1.Y, position2.Y) - Math.Min(position1.Y, position2.Y);
         }

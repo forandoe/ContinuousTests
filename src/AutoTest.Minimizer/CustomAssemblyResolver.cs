@@ -28,23 +28,7 @@ namespace AutoTest.Minimizer
             cache[GetNameFrom(name)] = assembly;
             resolved.Add(assembly);
             return assembly;
-        }
-
-        public override AssemblyDefinition Resolve(string name)
-        {
-            AssemblyDefinition ass;
-            if (cache.TryGetValue(name, out ass))
-                return ass;
-
-            var assembly = base.Resolve(name);
-            if (!name.Contains(".mm") && !cache.ContainsKey(GetNameFrom(assembly.Name)))
-            {
-                cache[GetNameFrom(assembly.Name)] = assembly;
-                resolved.Add(assembly);
-                
-            }
-            return assembly;
-        }
+        }        
 
         public override AssemblyDefinition Resolve(AssemblyNameReference name, ReaderParameters parameters)
         {
@@ -55,22 +39,6 @@ namespace AutoTest.Minimizer
             var assembly = base.Resolve(name, parameters);
             resolved.Add(assembly);
             cache[GetNameFrom(name)] = assembly;
-            return assembly;
-        }
-
-        public override AssemblyDefinition Resolve(string name, ReaderParameters parameters)
-        {
-            AssemblyDefinition ass;
-            if (cache.TryGetValue(name, out ass))
-                return ass;
-
-            var assembly = base.Resolve(name, parameters);
-            if (!name.Contains(".mm") && !cache.ContainsKey(GetNameFrom(assembly.Name)))
-            {
-                cache[GetNameFrom(assembly.Name)] = assembly;
-                resolved.Add(assembly);
-                
-            }
             return assembly;
         }
 
